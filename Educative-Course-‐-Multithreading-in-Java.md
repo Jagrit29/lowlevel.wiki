@@ -23,6 +23,15 @@ A process is a program in execution. A process is an execution environment that 
 ### Threads
 Thread is the smallest unit of execution in a process. A thread simply executes instructions serially. A process can have multiple threads running as part of it. Usually, there would be some state associated with the process that is shared among all the threads and in turn each thread would have some state private to itself.
 
+![Process&Thread](https://github.com/Jagrit29/lowlevel/blob/main/images/Process%26Thread.png)
 
-# Challenges 
+### Challenges with Threads
 Now as threads within a process can share global variables among themselves, That's where synchronisation and coordination comes into picture. The synchronisation needs to be perfect so that we doesn't get unwanted results. 
+
+# Concurrency vs Parallelism 
+### Concurrency - managing multiple tasks at once 
+### Parallelism - executing multiple tasks at once 
+
+![Concurrency&Parallelism](https://github.com/Jagrit29/lowlevel/blob/main/images/Concurrency%26Parallelism.png)
+
+
