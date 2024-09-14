@@ -1,45 +1,47 @@
-MultiThreading in JAVA
+# MultiThreading in JAVA
 
-CHAPTER - 1
+## CHAPTER - 1
 
-Process
+### Process
 All the apps etc that we run in our laptop those are ran by OS by creating an instance of those. This Instance is called a Process
-Each Process runs completely Independant of another process and it's the job of CPU to manage these processes
+Each Process runs completely independent of another process and it's the job of CPU to manage these processes.
 
-Thread:
-Each Process can have single or multiple threads. Threads within a process have there own stack and pointer but they share the memory and code etc.
-So they are not completely independant within a process.
-Thread shares the heap, code, metadata
-Thread don't share the stack and the instruction pointer.
+### Thread
+Each Process can have single or multiple threads. Threads within a process have there own stack and pointer but they share the memory and code etc. So they are not completely independent within a process.
+1. Thread shares the heap, code, metadata
+2. Thread don't share the stack and the instruction pointer.
 
-Context Switch:
+### Context Switch
 Now at any time, We will have way more threads compared to the cores. So OS eventually have to context switch b/w these if we want to manage
 multiple things at once. So that's where Context Switch comes into picture.
-Having too many threads, It can result in thrashing where OS is spending more time context switching than actually doing anything. Context Switch
-b/w threads is cheaper than b/w processes.
+Having too many threads, It can result in _thrashing_ where OS is spending more time context switching than actually doing anything. 
+Context Switch b/w threads is cheaper than b/w processes.
 
-Thread Scheduling
+### Thread Scheduling
 Two Process - Text Editor and Music Player
 Each Process have two threads one for BE and one for UI action
-Now we need to decide how to schedule this, What OS does is that it divides time into epochs and then based on Dyanmic priority it assigns threads
-into particular epoch
-OS maintains a dynamic priority for each thread to prioritize interaction threads like UI actions and to avoid starvation of any thread.
+Now we need to decide how to schedule this, What OS does is that it divides time into epochs and then based on Dynamic priority it assigns threads into particular epoch
+OS maintains a dynamic priority for each thread to prioritise interaction threads like UI actions and to avoid starvation of any thread.
 
-MultiThread vs MultiProcess
+### MultiThread vs MultiProcess
 Prefer MT if a lot data is shared b/w the task
-MT is faster and context switch is faster
-MP is better if we want better security so we can create multiple process and also if the tasks are unrelated to each other.
+* MT is faster and context switch is faster
+* MP is better if we want better security so we can create multiple process and also if the tasks are unrelated to each other.
 
-Why Multi Threading?
-It helps us to acheive concurrency ( managing multiple tasks at once ) and parallesim ( executing multiple tasks at once ), responsiveness and high
-performance
-Use of multiple threads lets us manage mulitple related tasks simultaneously, which makes the app more responsive and if we execute these task
+### Why MultiThreading?
+It helps us to achieve 
+1. concurrency (managing multiple tasks at once)
+2. parallelism (executing multiple tasks at once)
+3. responsiveness 
+4. high performance
+
+Use of multiple threads lets us manage multiple related tasks simultaneously, which makes the app more responsive and if we execute these task
 parallely, we acheive higher performance.
 
 
-CHAPTER - 2
+## CHAPTER - 2
 
-Practical of Threads
+### Practical of Threads
 
 All the thread related props and methods are encapsulated by Java into a class called Thread.
 We can create a thread object and we need to pass a Runnable object into that which thread class implements.
