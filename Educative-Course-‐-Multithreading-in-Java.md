@@ -29,9 +29,54 @@ Thread is the smallest unit of execution in a process. A thread simply executes 
 Now as threads within a process can share global variables among themselves, That's where synchronisation and coordination comes into picture. The synchronisation needs to be perfect so that we doesn't get unwanted results. 
 
 # Concurrency vs Parallelism 
-### Concurrency - managing multiple tasks at once 
-### Parallelism - executing multiple tasks at once 
+
+### Concurrency 
+Managing multiple tasks at once. In concurrent systems, the goal is to maximize throughput and minimize latency. For example, a browser running on a single core machine has to be responsive to user clicks but also be able to render HTML on screen as quickly as possible. Concurrent systems achieve lower latency and higher throughput when programs running on the system require frequent network or disk I/O.
+
+### Parallelism 
+Executing multiple tasks at once. In parallel systems the emphasis is on increasing throughput and optimizing usage of hardware resources. The goal is to extract out as much computation speedup as possible. Example problems include matrix multiplication, 3D rendering, data analysis, and particle simulation.
 
 ![Concurrency&Parallelism](https://github.com/Jagrit29/lowlevel/blob/main/images/Concurrency%26Parallelism.png)
 
 
+# Cooperative Multitasking vs Preemptive Multitasking
+A system can achieve concurrency by employing one of the following multitasking models:
+* Preemptive Multitasking 
+* Cooperative Multitasking
+
+### Preemptive Multitasking
+In preemptive multitasking, the operating system preempts a program to allow another waiting task to run on the CPU. Programs or threads can't decide how long for or when they can use the CPU. The operating system’s scheduler decides which thread or program gets to use the CPU next and for how much time. Furthermore, scheduling of programs or threads on the CPU isn’t predictable. A thread or program once taken off of the CPU by the scheduler can't determine when it will get on the CPU next. As a consequence, if a malicious program initiates an infinite loop, it only hurts itself without affecting other programs or threads. Lastly, the programmer isn't burdened to decide when to give up control back to the CPU in code.
+
+### Cooperative Multitasking
+Cooperative Multitasking involves well-behaved programs to voluntarily give up control back to the scheduler so that another program can run. A program or thread may give up control after a period of time has expired or if it becomes idle or logically blocked. The operating system’s scheduler has no say in how long a program or thread runs for. A malicious program can bring the entire system to a halt by busy waiting or running an infinite loop and not giving up control. The process scheduler for an operating system implementing cooperative multitasking is called a cooperative scheduler. As the name implies, the participating programs or threads are required to cooperate to make the scheduling scheme work.
+
+Early versions of both Windows and Mac OS used cooperative multitasking. Later on preemptive multitasking was introduced in Windows NT 3.1 and in Mac OS X. However, preemptive multitasking has always been a core feature of Unix based systems.
+
+# Synchronous vs Asynchronous
+### Synchronous 
+Synchronous execution refers to line-by-line execution of code. If a function is invoked, the program execution waits until the function call is completed. Synchronous execution blocks at each method call before proceeding to the next line of code. A program executes in the same sequence as the code in the source code file. Synchronous execution is synonymous to serial execution.
+
+### Asynchronous 
+Asynchronous (or async) execution refers to execution that doesn't block when invoking subroutines. Or if you prefer the more fancy Wikipedia definition: Asynchronous programming is a means of parallel programming in which a unit of work runs separately from the main application thread and notifies the calling thread of its completion, failure or progress. An asynchronous program doesn’t wait for a task to complete and can move on to the next task.
+
+Another pattern to implement async programming is to pass a callback function to the asynchronous function call which is invoked with the results when the asynchronous function is done processing.
+
+# I/O Bound vs CPU Bound
+We write programs to solve problems. Programs utilise various resources of the computer systems on which they run. For instance a program running on your machine will broadly require:
+* CPU Time
+* Memory
+* Networking Resources
+* Disk Storage
+
+Depending on what a program does, it can require heavier use of one or more resources. For instance, a program that loads gigabytes of data from storage into main memory would hog the main memory of the machine it runs on. Another can be writing several gigabytes to permanent storage, requiring abnormally high disk i/o.
+
+### CPU Bound
+Programs which are compute-intensive i.e. program execution requires very high utilisation of the CPU (close to 100%) are called CPU bound programs. Such programs primarily depend on improving CPU speed to decrease program completion time. This could include programs such as
+data crunching, image processing, matrix multiplication etc.
+
+Multithreaded programs can improve performance in cases where the problem lends itself to being divided into smaller pieces that different threads can work on independently. This may not always be true though.
+
+### I/O Bound
+I/O bound programs are the opposite of CPU bound programs. Such programs spend most of their time waiting for input or output operations to complete while the CPU sits idle. I/O operations can consist of operations that write or read from main memory or network interfaces. Because the CPU and main memory are physically separate a data bus exists between the two to transfer bits to and fro. Similarly, data needs to be moved between network interfaces and CPU/memory. Even though the physical distances are tiny, the time taken to move the data across is big enough for several thousand CPU cycles to go waste. This is why I/O bound programs would show relatively lower CPU utilisation than CPU bound programs.
+
+Both types of programs can benefit from concurrent architectures. If a program is CPU bound we can increase the number of processors and structure our program to spawn multiple threads that individually run on a dedicated or shared CPU. For I/O bound programs, it makes sense to have a thread give up CPU control if it is waiting for an I/O operation to complete so that another thread can get scheduled on the CPU and utilize CPU cycles
