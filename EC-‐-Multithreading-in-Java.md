@@ -80,3 +80,24 @@ Multithreaded programs can improve performance in cases where the problem lends 
 I/O bound programs are the opposite of CPU bound programs. Such programs spend most of their time waiting for input or output operations to complete while the CPU sits idle. I/O operations can consist of operations that write or read from main memory or network interfaces. Because the CPU and main memory are physically separate a data bus exists between the two to transfer bits to and fro. Similarly, data needs to be moved between network interfaces and CPU/memory. Even though the physical distances are tiny, the time taken to move the data across is big enough for several thousand CPU cycles to go waste. This is why I/O bound programs would show relatively lower CPU utilisation than CPU bound programs.
 
 Both types of programs can benefit from concurrent architectures. If a program is CPU bound we can increase the number of processors and structure our program to spawn multiple threads that individually run on a dedicated or shared CPU. For I/O bound programs, it makes sense to have a thread give up CPU control if it is waiting for an I/O operation to complete so that another thread can get scheduled on the CPU and utilize CPU cycles
+
+# ThroughPut vs Latency 
+### ThroughPut 
+Throughput is defined as the rate of doing work or how much work gets done per unit of time. If you are an Instagram user, you could define throughput as the number of images your phone or browser downloads per unit of time.
+
+### Latency 
+Latency is defined as the time required to complete a task or produce a result. Latency is also referred to as response time. Time taken by instagram to download single image.
+
+If a multithreaded system is implemented properly, Throughput increases and Latency decrease which makes the system efficient. 
+
+
+# Critical Sections & Race Conditions 
+### Critical Section 
+Critical section is any piece of code that has the possibility of being executed concurrently by more than one thread of the application and exposes any shared data or resources used by the application for access.
+
+### Race Condition 
+Race conditions happen when threads run through critical sections without thread synchronisation. The threads "race" through the critical section to write or read shared resources and depending on the order in which threads finish the "race", the program output changes.
+
+In a race condition, threads access shared resources or program variables that might be worked on by other threads at the same time causing the application data to be inconsistent.
+
+
