@@ -100,4 +100,20 @@ Race conditions happen when threads run through critical sections without thread
 
 In a race condition, threads access shared resources or program variables that might be worked on by other threads at the same time causing the application data to be inconsistent.
 
+![Race Condition](https://github.com/Jagrit29/lowlevel/blob/main/images/RaceCondition.png)
 
+
+# Deadlocks, Liveness & Reentrant Locks
+Logical mistakes/misconception/follies committed in multithreaded code, while trying to avoid race conditions and guarding critical sections, can lead to a host of subtle and hard to find bugs and side-effects. Some of these incorrect usage patterns have their names and are discussed below.
+
+### Deadlocks 
+Deadlocks occur when two or more threads aren't able to make any progress because the resource required by the first thread is held by the second and the resource required by the second thread is held by the first.
+
+### Liveness 
+Ability of a program or an application to execute in a timely manner is called liveness. If a program experiences a deadlock then it's not exhibiting liveness.
+
+### Live-Lock 
+A livelock occurs when threads keep changing states in response to each other without making progress.The best analogy is to think of two persons trying to cross each other in a hallway. John moves to the left to let Arun pass, and Arun moves to his right to let John pass. Both block each other now. John sees he's blocking Arun again and moves to his right and Arun moves to his left seeing he's blocking John. They never cross each other and keep blocking each other. This scenario is an example of a livelock. A process seems to be running and not deadlocked but in reality, isn't making any progress.
+
+### Starvation 
+Other than a deadlock, an application thread can also experience starvation, when it never gets CPU time or access to shared resources. Other greedy threads continuously hog shared system resources not letting the starving thread make any progress.
