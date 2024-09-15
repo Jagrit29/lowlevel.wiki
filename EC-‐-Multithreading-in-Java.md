@@ -117,3 +117,49 @@ A livelock occurs when threads keep changing states in response to each other wi
 
 ### Starvation 
 Other than a deadlock, an application thread can also experience starvation, when it never gets CPU time or access to shared resources. Other greedy threads continuously hog shared system resources not letting the starving thread make any progress.
+
+# Re-entrant Lock 
+A Reentrant Lock in Java is a lock that can be acquired multiple times by the same thread without causing any issues (like deadlock). This is different from a regular lock, which a thread can acquire only once, and it must release the lock before it can acquire it again.
+
+### Why is it called "Reentrant"?
+It's called reentrant because a thread that already holds the lock can re-enter it. For example, if you have a method that locks something, and that method calls another method that also tries to lock the same thing, it won't cause a deadlock. The thread will just "re-acquire" the lock without any problem.
+
+# Mutex vs Semaphore
+
+### Mutex 
+Mutex as the name hints implies mutual exclusion. A mutex is used to guard shared data such as a linked-list, an array or any primitive type. A mutex allows only a **single thread** to access a resource or critical section.
+
+* It’s essentially a binary lock—only one thread can hold it. If a thread holds the mutex, other threads attempting to lock it will be blocked until the mutex is unlocked.
+
+* Mutex guarantees the shared state isn't corrupted when competing threads work on it.
+
+![Mutex](https://github.com/Jagrit29/lowlevel/blob/main/images/Mutex.png)
+
+### Semaphore
+Semaphore, on the other hand, is used for limiting access to a collection of resources. Think of semaphore as having a limited number of permits to give out. A typical example would be a pool of database connections that can be handed out
+to requesting threads. Say there are ten available connections but 50 requesting threads. In such a scenario, a semaphore can only give out ten permits or connections at any given point in time.
+
+Controls how many threads can access a resource at the same time, depending on its counter.
+
+### Signalling with Semaphores 
+Another distinction between a semaphore and a mutex is that semaphores can be used for signaling amongst threads, for example in case of the classical producer/consumer problem the producer thread can signal the consumer thread by incrementing the semaphore count to indicate to the consumer thread to consume the freshly produced item. A mutex in contrast only guards access to shared data among competing threads by forcing threads to serialize their access to critical sections and shared data-structures.
+
+![Semaphore](https://github.com/Jagrit29/lowlevel/blob/main/images/Semaphore.png)
+
+### Differences 
+1. Mutex is owned by a thread, whereas a semaphore has no concept of ownership.
+2. Mutex if locked, must necessarily be unlocked by the same thread. A semaphore can be acted upon by different threads. This is true even if the semaphore has a permit of one
+
+
+# Monitor 
+A monitor is a higher-level synchronization construct that combines a mutex (for mutual exclusion) with condition variables (for waiting and signaling). It’s an abstraction used to simplify thread synchronization by ensuring that:
+1. Only one thread can execute a method or access a block of code (mutual exclusion).
+2. Threads can wait for certain conditions to be true before continuing execution (condition variables).
+
+### How Monitors Work:
+* Mutual Exclusion: The monitor ensures that only one thread can execute code inside the monitor at any time, ensuring thread-safe access to shared resources.
+* Condition Variables: Inside the monitor, threads can wait for certain conditions to become true using condition variables (like wait() and signal()), allowing them to pause until other threads signal that they can proceed.
+
+### Why Monitors Are Useful:
+* They simplify thread synchronization by bundling mutual exclusion and condition handling together.
+* Instead of manually handling locks and condition variables separately, a monitor ensures that shared resources are accessed safely and that threads can wait for and signal each other when needed.
