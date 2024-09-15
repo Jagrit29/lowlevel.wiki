@@ -152,6 +152,8 @@ Another distinction between a semaphore and a mutex is that semaphores can be us
 
 
 # Monitor 
+A monitor is essentially an extension of a mutex, providing not only mutual exclusion but also the ability to coordinate between threads using condition variables.
+
 A monitor is a higher-level synchronization construct that combines a mutex (for mutual exclusion) with condition variables (for waiting and signaling). It’s an abstraction used to simplify thread synchronization by ensuring that:
 1. Only one thread can execute a method or access a block of code (mutual exclusion).
 2. Threads can wait for certain conditions to be true before continuing execution (condition variables).
@@ -163,3 +165,39 @@ A monitor is a higher-level synchronization construct that combines a mutex (for
 ### Why Monitors Are Useful:
 * They simplify thread synchronization by bundling mutual exclusion and condition handling together.
 * Instead of manually handling locks and condition variables separately, a monitor ensures that shared resources are accessed safely and that threads can wait for and signal each other when needed.
+
+### Amazing Explanation 
+After the above discussion, we can now realize that a monitor is made up of a mutex and one or more condition variables. A single monitor can have multiple condition variables but not vice versa. Theoretically, another way to think about a monitor is to consider it as an entity having two queues or sets where threads can be placed. One is the entry set and the other is the wait set. When a thread A enters a monitor it is placed into the entry set. If no other thread owns the monitor, which is equivalent of saying no thread is actively executing within the monitor section, then thread A will acquire the monitor and is said to own it too. Thread A will continue to execute within the monitor section till it exits the monitor or calls wait() on an associated condition variable and be placed into the wait set. While thread A owns the monitor no other thread will be able to execute any of the critical sections protected by the monitor. New threads requesting ownership of the monitor get placed into the entry set.
+
+
+Continuing with our hypothetical example, say another thread B comes along and gets placed in the entry set, while thread A sits in the wait set. Since no other thread owns the monitor, thread B successfully acquires the monitor and continues execution. If thread B exits the monitor section without calling notify() on the condition variable, then thread A will remain waiting in the wait set. Thread B can also invoke wait() and be placed in the wait set along with thread A. This then would require a third thread to come along and call notify() on the condition variable on which both threads A and B are waiting. Note that only a single thread will be able to own the monitor at any given point in time and will have exclusive access to data structures or critical sections protected by the monitor.
+
+
+Practically, in Java each object is a monitor and implicitly has a lock and is a condition variable too. You can think of a monitor as a mutex with a wait set. Monitors allow threads to exercise mutual exclusion as well as cooperation by allowing them to wait and signal on conditions
+
+### Java's Monitor 
+In Java every object is a condition variable and has an associated lock that is hidden from the developer. Each java object exposes wait() and
+notify() methods.
+Before we execute wait() on a java object we need to lock its hidden mutex. That is done implicitly through the synchronized keyword. If you attempt to call wait() or notify() outside of a synchronized block, an
+IllegalMonitorStateException would occur.
+
+### Hoare vs Mesa Monitors 
+
+### Mesa 
+In Mesa monitors - Mesa being a language developed by Xerox researchers in the 1970s - it is possible that the time gap between thread B
+thread A, wakes up and reacquires the mutex, the predicate is changed back to false by another thread different than the signaler and the awoken threads! The woken up thread competes with other threads to acquire the mutex once the signaling thread B empties the monitor. On signaling, thread B doesn't give up the monitor just yet; rather it continues to own the monitor until it exits the monitor section. This is why we use while to make sure we check it again
+
+### Hoare
+Hoare being one of the original inventor of monitors - the signaling thread B yields the monitor to the woken up thread A and thread A enters the monitor, while thread B sits out. This guarantees that the predicate will not have changed and instead of checking for the predicate in a while loop an if-clause would suffice. The woken-up/released thread A immediately starts execution when the signaling thread B signals that the predicate has changed
+
+
+# Semaphore vs Monitor 
+A monitor and a semaphore are interchangeable and theoretically, one can be constructed out of the other or one can be reduced to the other. However, monitors take care of atomically(automatically) acquiring the necessary locks whereas, with semaphores, the onus of appropriately acquiring and releasing locks is on the developer, which can be error-prone.
+
+# Amdahl's Law 
+Amdahl's Law helps you understand the maximum speedup you can achieve by parallelizing a task. It shows that:
+
+* Speedup is limited: If part of a task can’t be parallelized, there’s a limit to how much faster you can make the whole task, no matter how many processors you use.
+* Parallelizing helps: The more you can parallelize, the more you speed up the task, but you’ll never be able to make it infinitely fast if some part remains sequential.
+
+In simple terms: Parallel processing is useful, but you can't speed up everything indefinitely if some of it still needs to be done one step at a time.
