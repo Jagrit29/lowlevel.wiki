@@ -240,3 +240,49 @@ class Employee {
 ```
 
 Marking all the methods of a class synchronized in order to make it thread-safe may reduce throughput. As a naive example, consider a class with two completely independent properties accessed by getter methods. Both the getters synchronize on the same object, and while one is being invoked, the other would be blocked because of synchronization on the same object. The solution is to lock at a finer granularity, possibly use two different locks for each property so that both can be accessed in parallel.
+
+# Wait & Notify & NotifyAll
+
+### Basics
+
+1. `wait()`
+   - **Purpose**: Causes the current thread to release the monitor and wait until another thread calls `notify()` or `notifyAll()` on the same object.
+   - **Usage**: Typically used when a thread needs to wait for some condition to be met before it can continue execution.
+   - **Conditions**: Must be called from within a synchronized block or method. Otherwise, it throws `IllegalMonitorStateException`.
+
+   ```java
+   synchronized (lock) {
+       while (conditionNotMet) {
+           lock.wait(); // Releases lock and waits
+       }
+       // Continue execution once notified
+   }```
+
+2. `notify()`
+- **Purpose**: Wakes up one of the threads that are waiting on the object’s monitor (i.e., that have called `wait()` on the same object).
+- **Usage**: Used to signal a waiting thread that a condition has changed and it may proceed.
+- **Behavior**: Only one waiting thread is awakened. Which thread gets awakened is not guaranteed. If multiple threads are waiting, the choice of which thread to wake up is non-deterministic.
+
+#### Example:
+```java
+synchronized (lock) {
+    // Update the condition
+    lock.notify(); // Wakes up one waiting thread
+}
+
+3. `notifyAll()` in Java
+
+ `notifyAll()`
+- **Purpose**: Wakes up all threads that are waiting on the object’s monitor (i.e., those that have called `wait()` on the same object).
+- **Usage**: Use when a condition has changed in such a way that all waiting threads need to recheck the condition and possibly proceed.
+- **Behavior**: All waiting threads are awakened and must each acquire the lock before continuing. This ensures that all threads have a chance to re-evaluate the condition and proceed accordingly. Note that even though all threads are awakened, they still need to acquire the monitor before they can continue execution.
+
+#### Example:
+```java
+synchronized (lock) {
+    // Update the condition
+    lock.notifyAll(); // Wakes up all waiting threads
+}
+
+
+
