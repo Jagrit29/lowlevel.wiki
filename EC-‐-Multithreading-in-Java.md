@@ -243,9 +243,9 @@ Marking all the methods of a class synchronized in order to make it thread-safe 
 
 # Wait & Notify & NotifyAll
 
-### Basics
 
-1. `wait()`
+
+### 1. `wait()`
    - **Purpose**: Causes the current thread to release the monitor and wait until another thread calls `notify()` or `notifyAll()` on the same object.
    - **Usage**: Typically used when a thread needs to wait for some condition to be met before it can continue execution.
    - **Conditions**: Must be called from within a synchronized block or method. Otherwise, it throws `IllegalMonitorStateException`.
@@ -258,21 +258,20 @@ Marking all the methods of a class synchronized in order to make it thread-safe 
        // Continue execution once notified
    }```
 
-2. `notify()`
+### 2. notify()
 - **Purpose**: Wakes up one of the threads that are waiting on the object’s monitor (i.e., that have called `wait()` on the same object).
 - **Usage**: Used to signal a waiting thread that a condition has changed and it may proceed.
 - **Behavior**: Only one waiting thread is awakened. Which thread gets awakened is not guaranteed. If multiple threads are waiting, the choice of which thread to wake up is non-deterministic.
 
-#### Example:
 ```java
 synchronized (lock) {
     // Update the condition
     lock.notify(); // Wakes up one waiting thread
-}
+}```
 
-3. `notifyAll()` in Java
+### 3. `notifyAll()` 
 
- `notifyAll()`
+  `notifyAll()`
 - **Purpose**: Wakes up all threads that are waiting on the object’s monitor (i.e., those that have called `wait()` on the same object).
 - **Usage**: Use when a condition has changed in such a way that all waiting threads need to recheck the condition and possibly proceed.
 - **Behavior**: All waiting threads are awakened and must each acquire the lock before continuing. This ensures that all threads have a chance to re-evaluate the condition and proceed accordingly. Note that even though all threads are awakened, they still need to acquire the monitor before they can continue execution.
@@ -282,7 +281,36 @@ synchronized (lock) {
 synchronized (lock) {
     // Update the condition
     lock.notifyAll(); // Wakes up all waiting threads
-}
+}```
+
+
+# Interrupting Threads
+The thread class exposes the interrupt() method which can be used to interrupt a thread that is blocked in a sleep() or wait() call or something else 
+
+```java
+Thread worker = new Thread(() -> {
+    try {
+        while (!Thread.currentThread().isInterrupted()) {
+            System.out.println("Working...");
+            Thread.sleep(1000);
+        }
+    } catch (InterruptedException e) {
+        System.out.println("Interrupted");
+    }
+});
+worker.start();
+Thread.sleep(3000);
+worker.interrupt(); // Interrupt the thread
+```
+
+# Volatile 
+
+In Java, the volatile keyword ensures that changes to a variable are visible to all threads immediately.
+* Purpose: Ensures that all threads see the most recent value of a variable.
+* Usage: Apply volatile to variables that are shared between threads.
+
+```private volatile boolean flag = false;```
+
 
 
 
