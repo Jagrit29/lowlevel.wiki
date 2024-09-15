@@ -201,3 +201,42 @@ Amdahl's Law helps you understand the maximum speedup you can achieve by paralle
 * Parallelizing helps: The more you can parallelize, the more you speed up the task, but you’ll never be able to make it infinitely fast if some part remains sequential.
 
 In simple terms: Parallel processing is useful, but you can't speed up everything indefinitely if some of it still needs to be done one step at a time.
+
+# Thread Safety & Synchronised 
+
+### Thread Safe 
+A class and its public APIs are labelled as thread safe if multiple threads can consume the exposed APIs without causing race conditions or state corruption for the class. Note that composition of two or more thread-safe classes doesn't guarantee the resulting type to be thread-safe.
+
+### Synchronized 
+Java’s most fundamental construct for thread synchronization is the synchronized keyword. It can be used to restrict access to critical sections one thread at a time.
+
+Each object in Java has an entity associated with it called the "monitor lock" or just monitor. Think of it as an exclusive lock. Once a thread gets hold of the monitor of an object, it has exclusive access to all the methods marked as synchronized. No other thread will be allowed to invoke a method on the object that is marked as synchronized and will block, till the first thread releases the monitor which is equivalent of the first thread exiting the synchronized method.
+
+For static methods, the monitor will be the class object, which is distinct from the monitor of each instance of the same class.
+
+``` java
+class Employee {
+    // shared variable
+    private String name;
+
+    // method is synchronize on 'this' object
+    public synchronized void setName(String name) {
+        this.name = name;
+    }
+
+    // also synchronized on the same object
+    public synchronized void resetName() {
+        this.name = "";
+    }
+
+    // equivalent of adding synchronized in method
+    // definition
+    public String getName() {
+        synchronized (this) {
+            return this.name;
+     } 
+    }
+}
+```
+
+Marking all the methods of a class synchronized in order to make it thread-safe may reduce throughput. As a naive example, consider a class with two completely independent properties accessed by getter methods. Both the getters synchronize on the same object, and while one is being invoked, the other would be blocked because of synchronization on the same object. The solution is to lock at a finer granularity, possibly use two different locks for each property so that both can be accessed in parallel.
